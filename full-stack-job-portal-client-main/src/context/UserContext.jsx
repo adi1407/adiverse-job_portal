@@ -12,7 +12,7 @@ const UserContext = ({ children }) => {
     setUserLoading(true);
     try {
       const response = await axios.get(
-        `http://localhost:5000/api/v1/auth/me`,
+        `${import.meta.env.VITE_API_URL}/auth/me`,
         { withCredentials: true }
       );
       setUserError({ status: false, message: "" });

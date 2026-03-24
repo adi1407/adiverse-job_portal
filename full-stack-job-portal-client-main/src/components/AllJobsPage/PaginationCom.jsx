@@ -14,7 +14,7 @@ const PaginationCom = () => {
     // );
     // setItemOffset(newOffset);
     handleJobFetch(
-      `http://localhost:5000/api/v1/jobs?page=${e.selected + 1}&limit=5`
+      `${import.meta.env.VITE_API_URL}/jobs?page=${e.selected + 1}&limit=5`
     );
   };
 

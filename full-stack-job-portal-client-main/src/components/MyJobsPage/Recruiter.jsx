@@ -19,7 +19,7 @@ const Recruiter = () => {
     queryKey: ["rec-jobs"],
     queryFn: async () => {
       const response = await axios.get(
-        `http://localhost:5000/api/v1/application/recruiter-jobs`,
+        `${import.meta.env.VITE_API_URL}/application/recruiter-jobs`,
         {
           withCredentials: true,
         }
@@ -52,7 +52,7 @@ const Recruiter = () => {
     const newStatus = { recruiterId, status: "accepted" };
     updateJobStatusMutation.mutate({
       body: newStatus,
-      url: `http://localhost:5000/api/v1/application/${id}`,
+      url: `${import.meta.env.VITE_API_URL}/application/${id}`,
     });
   };
 
@@ -60,7 +60,7 @@ const Recruiter = () => {
     const newStatus = { recruiterId, status: "rejected" };
     updateJobStatusMutation.mutate({
       body: newStatus,
-      url: `http://localhost:5000/api/v1/application/${id}`,
+      url: `${import.meta.env.VITE_API_URL}/application/${id}`,
     });
   };
 

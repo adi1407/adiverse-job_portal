@@ -26,7 +26,7 @@ const Job = () => {
     error,
   } = useQuery({
     queryKey: ["job"],
-    queryFn: () => getSingleHandler(`http://localhost:5000/api/v1/jobs/${id}`),
+    queryFn: () => getSingleHandler(`${import.meta.env.VITE_API_URL}/jobs/${id}`),
   });
 
   const date = dayjs(job?.jobDeadline).format("MMM Do, YYYY");

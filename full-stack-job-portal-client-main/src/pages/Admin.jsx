@@ -7,7 +7,7 @@ import { getAllHandler } from "../utils/FetchHandlers";
 const Admin = () => {
   const { isPending, isError, data, error } = useQuery({
     queryKey: ["admin_info"],
-    queryFn: () => getAllHandler(`http://localhost:5000/api/v1/admin/info`),
+    queryFn: () => getAllHandler(`${import.meta.env.VITE_API_URL}/admin/info`),
   });
 
   if (isPending) {

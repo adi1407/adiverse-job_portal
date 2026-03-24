@@ -33,7 +33,7 @@ const JobCard = ({ job }) => {
     };
     try {
       const response = await postHandler({
-        url: "http://localhost:5000/api/v1/application/apply",
+        url: `${import.meta.env.VITE_API_URL}/application/apply`,
         body: appliedJob,
       });
       Swal.fire({

@@ -14,7 +14,7 @@ const SearchAndFilter = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    const baseUrl = "http://localhost:5000/api/v1/jobs?page=1&limit=5";
+    const baseUrl = `${import.meta.env.VITE_API_URL}/jobs?page=1&limit=5`;
     let url = baseUrl;
     const queryParams = {};
 

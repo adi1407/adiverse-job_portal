@@ -19,7 +19,7 @@ const ManageUsers = () => {
     refetch,
   } = useQuery({
     queryKey: ["users"],
-    queryFn: () => getAllHandler(`http://localhost:5000/api/v1/users`),
+    queryFn: () => getAllHandler(`${import.meta.env.VITE_API_URL}/users`),
   });
 
   const updateUserModal = (id, role) => {
@@ -42,7 +42,7 @@ const ManageUsers = () => {
     const updateUser = { id, role };
     try {
       const response = await axios.patch(
-        `http://localhost:5000/api/v1/admin/update-role`,
+        `${import.meta.env.VITE_API_URL}/admin/update-role`,
         updateUser,
         { withCredentials: true }
       );

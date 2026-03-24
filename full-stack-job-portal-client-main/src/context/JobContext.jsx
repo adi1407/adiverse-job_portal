@@ -23,7 +23,7 @@ const JobContext = ({ children }) => {
   };
 
   useEffect(() => {
-    handleJobFetch(`http://localhost:5000/api/v1/jobs?page=1`);
+    handleJobFetch(`${import.meta.env.VITE_API_URL}/jobs?page=1`);
   }, []);
   const passing = {
     jobLoading,

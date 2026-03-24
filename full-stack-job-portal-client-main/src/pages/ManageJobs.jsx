@@ -21,7 +21,7 @@ const ManageJobs = () => {
     refetch,
   } = useQuery({
     queryKey: ["my-jobs"],
-    queryFn: () => getAllHandler(`http://localhost:5000/api/v1/jobs/my-jobs`),
+    queryFn: () => getAllHandler(`${import.meta.env.VITE_API_URL}/jobs/my-jobs`),
   });
 
   const deleteModal = (id) => {
@@ -43,7 +43,7 @@ const ManageJobs = () => {
   const deleteJobHandler = async (id) => {
     try {
       const response = await axios.delete(
-        `http://localhost:5000/api/v1/jobs/${id}`,
+        `${import.meta.env.VITE_API_URL}/jobs/${id}`,
         { withCredentials: true }
       );
 

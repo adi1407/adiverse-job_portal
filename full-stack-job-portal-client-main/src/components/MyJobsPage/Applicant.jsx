@@ -14,7 +14,7 @@ const Applicant = () => {
     queryKey: ["my-jobs"],
     queryFn: async () => {
       const response = await axios.get(
-        `http://localhost:5000/api/v1/application/applicant-jobs`,
+        `${import.meta.env.VITE_API_URL}/application/applicant-jobs`,
         { withCredentials: true }
       );
       return response?.data?.result;

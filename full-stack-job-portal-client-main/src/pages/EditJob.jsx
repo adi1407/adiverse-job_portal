@@ -32,7 +32,7 @@ const EditJob = () => {
     error,
   } = useQuery({
     queryKey: ["updateJob"],
-    queryFn: () => getSingleHandler(`http://localhost:5000/api/v1/jobs/${id}`),
+    queryFn: () => getSingleHandler(`${import.meta.env.VITE_API_URL}/jobs/${id}`),
   });
 
   const [deadline, setDeadline] = useState(new Date());
@@ -94,7 +94,7 @@ const EditJob = () => {
     // posting;
     updateJobMutation.mutate({
       body: updateJob,
-      url: `http://localhost:5000/api/v1/jobs/${id}`,
+      url: `${import.meta.env.VITE_API_URL}/jobs/${id}`,
     });
   };
   // const onSubmit = (data) => {

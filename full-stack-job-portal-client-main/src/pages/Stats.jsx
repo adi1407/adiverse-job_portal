@@ -29,7 +29,7 @@ const Stats = () => {
   const [isShowBarChart, setIsShowBarChart] = useState(false);
   const { isPending, isError, data, error } = useQuery({
     queryKey: ["stats"],
-    queryFn: () => getAllHandler(`http://localhost:5000/api/v1/admin/stats`),
+    queryFn: () => getAllHandler(`${import.meta.env.VITE_API_URL}/admin/stats`),
   });
 
   // Pi Chart Codes
