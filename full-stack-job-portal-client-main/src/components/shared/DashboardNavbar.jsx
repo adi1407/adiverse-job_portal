@@ -19,7 +19,7 @@ const DashboardNavbar = () => {
                     </button>
                 </div>
                 <div className="center">
-                    <Logo />
+                    <Logo variant="horizontal" />
                 </div>
                 <div className="end">
                     <button className="logout" onClick={handleLogout}>

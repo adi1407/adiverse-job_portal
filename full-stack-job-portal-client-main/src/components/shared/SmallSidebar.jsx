@@ -23,7 +23,7 @@ const SmallSidebar = () => {
                         <FaTimes />
                     </button>
                     <header className="flex justify-center">
-                        <Logo />
+                        <Logo variant="stacked" />
                     </header>
                     <DashboardNavLinks />
                 </div>

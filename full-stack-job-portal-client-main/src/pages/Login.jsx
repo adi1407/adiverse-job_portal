@@ -60,7 +60,7 @@ const Login = () => {
     <Wrapper>
       <div className="container">
         <div className="flex justify-center">
-          <Logo />
+          <Logo variant="stacked" />
         </div>
         <h1>Login</h1>
         <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">

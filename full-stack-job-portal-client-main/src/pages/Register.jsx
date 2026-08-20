@@ -75,7 +75,7 @@ const Register = () => {
     <Wrapper>
       <div className="container">
         <div className="flex justify-center">
-          <Logo />
+          <Logo variant="stacked" />
         </div>
         <h1>Create Account</h1>
         {!isPasswordMatched?.status && (

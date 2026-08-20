@@ -4,6 +4,7 @@ import styled from "styled-components";
 import DashboardNavLinks from "./DashboardNavLinks";
 import { useDashboardContext } from "../../Layout/DashboardLayout";
 import { useUserContext } from "../../context/UserContext";
+import Logo from "../Logo";
 
 const LargeSidebar = () => {
     const { user } = useUserContext();
@@ -17,6 +18,9 @@ const LargeSidebar = () => {
                         : "sidebar-container"
                 }
             >
+                <div className="brand">
+                    <Logo variant="stacked" />
+                </div>
                 <div className="profile">
                     <BiUserCircle className="text-5xl font-normal" />
                     <h6 className="text-sm font-semibold capitalize mt-1">
@@ -37,6 +41,13 @@ const LargeSidebar = () => {
 const Wrapper = styled.aside`
     display: none;
 
+    .brand {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        padding: 0 1rem;
+    }
+
     .profile {
         display: flex;
         flex-direction: column;
@@ -53,7 +64,7 @@ const Wrapper = styled.aside`
             width: 250px;
             margin-left: -250px;
             transition: margin-left 0.3s ease-in-out;
-            padding: 2rem 0;
+            padding: 1.5rem 0 2rem;
         }
         .content {
             position: sticky;
@@ -62,12 +73,6 @@ const Wrapper = styled.aside`
         .show-sidebar {
             margin-left: 0;
         }
-        /* header {
-            height: 6rem;
-            display: flex;
-            align-items: center;
-            padding-left: 2.5rem;
-        } */
         .nav-links {
             padding-top: 1.5rem;
             display: flex;
@@ -102,9 +107,6 @@ const Wrapper = styled.aside`
             background-color: rgba(0, 0, 0, 0.04);
             opacity: 0.9;
         }
-        /* .pending {
-            background: var(--background-color);
-        } */
     }
 `;
 

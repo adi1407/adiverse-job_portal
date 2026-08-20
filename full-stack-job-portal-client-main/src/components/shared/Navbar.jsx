@@ -8,7 +8,7 @@ const Navbar = ({ navbarRef }) => {
     return (
         <Wrapper ref={navbarRef}>
             <div className="container">
-                <Logo />
+                <Logo variant="horizontal" />
                 <div className="flex justify-end items-center">
                     <NavLink className="nav-item" to="/all-jobs">
                         Jobs

@@ -1,4 +1,5 @@
 import React from "react";
+import Logo from "../components/Logo";
 
 const Footer = () => {
   return (
@@ -8,20 +9,11 @@ const Footer = () => {
           <div className="flex flex-wrap">
             <div className="w-full px-4 sm:w-2/3 lg:w-3/12">
               <div className="mb-10 w-full">
-                <a href="/#" className="mb-6 inline-block max-w-[160px]">
-                  <img
-                    src="/src/assets/media/logo.png"
-                    alt="logo"
-                    className="max-w-full dark:hidden"
-                  />
-                  <img
-                    src="https://cdn.tailgrids.com/2.0/image/assets/images/logo/logo-white.svg"
-                    alt="logo"
-                    className="max-w-full hidden dark:block"
-                  />
-                </a>
+                <div className="mb-6 inline-block">
+                  <Logo variant="stacked" />
+                </div>
                 <p className="mb-7 text-base text-body-color dark:text-dark-6">
-                  Your gateway to exciting career opportunities.We connect talent with top companies in the world.
+                  Your gateway to exciting career opportunities. We connect talent with top companies in the world.
                 </p>
                 <p className="flex items-center text-sm font-medium text-dark dark:text-white">
                   <span className="mr-3 text-primary">
