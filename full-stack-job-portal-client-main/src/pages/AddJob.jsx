@@ -1,3 +1,4 @@
+import { API_BASE } from "../utils/apiBase";
 /* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import { CiSquarePlus } from "react-icons/ci";
@@ -55,7 +56,7 @@ const AddJob = () => {
     // posting;
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/jobs`,
+        `${API_BASE}/jobs`,
         newJob,
         {
           withCredentials: true,

@@ -3,6 +3,7 @@ import { CiSquarePlus } from "react-icons/ci";
 import styled from "styled-components";
 import LoadingComTwo from "../components/shared/LoadingComTwo";
 import { useUserContext } from "../context/UserContext";
+import { API_BASE } from "../utils/apiBase";
 
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
@@ -19,7 +20,7 @@ const ManageUsers = () => {
     refetch,
   } = useQuery({
     queryKey: ["users"],
-    queryFn: () => getAllHandler(`${import.meta.env.VITE_API_URL}/users`),
+    queryFn: () => getAllHandler(`${API_BASE}/users`),
   });
 
   const updateUserModal = (id, role) => {
@@ -42,7 +43,7 @@ const ManageUsers = () => {
     const updateUser = { id, role };
     try {
       const response = await axios.patch(
-        `${import.meta.env.VITE_API_URL}/admin/update-role`,
+        `${API_BASE}/admin/update-role`,
         updateUser,
         { withCredentials: true }
       );

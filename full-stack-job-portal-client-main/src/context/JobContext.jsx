@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import { API_BASE } from "../utils/apiBase";
 
 const jobContext = React.createContext();
 
@@ -23,7 +24,7 @@ const JobContext = ({ children }) => {
   };
 
   useEffect(() => {
-    handleJobFetch(`${import.meta.env.VITE_API_URL}/jobs?page=1`);
+    handleJobFetch(`${API_BASE}/jobs?page=1`);
   }, []);
   const passing = {
     jobLoading,

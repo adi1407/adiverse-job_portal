@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import { API_BASE } from "../utils/apiBase";
 
 const userContext = React.createContext();
 
@@ -12,7 +13,7 @@ const UserContext = ({ children }) => {
     setUserLoading(true);
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_URL}/auth/me`,
+        `${API_BASE}/auth/me`,
         { withCredentials: true }
       );
       setUserError({ status: false, message: "" });

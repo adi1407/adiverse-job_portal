@@ -3,6 +3,7 @@ import { CiSquarePlus } from "react-icons/ci";
 import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import { getSingleHandler, updateHandler } from "../utils/FetchHandlers";
+import { API_BASE } from "../utils/apiBase";
 
 import { Job_Status, Job_Type } from "../utils/JobData";
 
@@ -32,7 +33,7 @@ const EditJob = () => {
     error,
   } = useQuery({
     queryKey: ["updateJob"],
-    queryFn: () => getSingleHandler(`${import.meta.env.VITE_API_URL}/jobs/${id}`),
+    queryFn: () => getSingleHandler(`${API_BASE}/jobs/${id}`),
   });
 
   const [deadline, setDeadline] = useState(new Date());
@@ -94,7 +95,7 @@ const EditJob = () => {
     // posting;
     updateJobMutation.mutate({
       body: updateJob,
-      url: `${import.meta.env.VITE_API_URL}/jobs/${id}`,
+      url: `${API_BASE}/jobs/${id}`,
     });
   };
   // const onSubmit = (data) => {

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import Logo from "../components/Logo";
+import { API_BASE } from "../utils/apiBase";
 
 import axios from "axios";
 import { useForm } from "react-hook-form";
@@ -38,7 +39,7 @@ const Register = () => {
       // posting
       try {
         const response = await axios.post(
-          `${import.meta.env.VITE_API_URL}/auth/register`,
+          `${API_BASE}/auth/register`,
           user
         );
 

@@ -3,11 +3,12 @@ import React from "react";
 import styled from "styled-components";
 import LoadingComTwo from "../components/shared/LoadingComTwo";
 import { getAllHandler } from "../utils/FetchHandlers";
+import { API_BASE } from "../utils/apiBase";
 
 const Admin = () => {
   const { isPending, isError, data, error } = useQuery({
     queryKey: ["admin_info"],
-    queryFn: () => getAllHandler(`${import.meta.env.VITE_API_URL}/admin/info`),
+    queryFn: () => getAllHandler(`${API_BASE}/admin/info`),
   });
 
   if (isPending) {

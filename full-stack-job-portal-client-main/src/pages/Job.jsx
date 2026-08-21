@@ -1,6 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import styled from "styled-components";
+import { API_BASE } from "../utils/apiBase";
 
 import { useQuery } from "@tanstack/react-query";
 import LoadingComTwo from "../components/shared/LoadingComTwo";
@@ -26,7 +27,7 @@ const Job = () => {
     error,
   } = useQuery({
     queryKey: ["job"],
-    queryFn: () => getSingleHandler(`${import.meta.env.VITE_API_URL}/jobs/${id}`),
+    queryFn: () => getSingleHandler(`${API_BASE}/jobs/${id}`),
   });
 
   const date = dayjs(job?.jobDeadline).format("MMM Do, YYYY");

@@ -1,6 +1,7 @@
 import React from "react";
 import { CiSquarePlus } from "react-icons/ci";
 import styled from "styled-components";
+import { API_BASE } from "../utils/apiBase";
 
 import { QueryClient } from "@tanstack/react-query";
 const queryClient = new QueryClient();
@@ -58,7 +59,7 @@ const EditProfile = () => {
       }
 
       const response = await axios.patch(
-        `${import.meta.env.VITE_API_URL}/users`,
+        `${API_BASE}/users`,
         updateUser,
         {
           withCredentials: true,

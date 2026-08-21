@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { API_BASE } from "../../utils/apiBase";
 
 import { BsFillBriefcaseFill } from "react-icons/bs";
 import { FaRegCalendarAlt } from "react-icons/fa";
@@ -33,7 +34,7 @@ const JobCard = ({ job }) => {
     };
     try {
       const response = await postHandler({
-        url: `${import.meta.env.VITE_API_URL}/application/apply`,
+        url: `${API_BASE}/application/apply`,
         body: appliedJob,
       });
       Swal.fire({

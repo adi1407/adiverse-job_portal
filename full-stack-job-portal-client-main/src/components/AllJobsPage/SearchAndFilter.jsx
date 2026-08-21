@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Job_Sort_By, Job_Status, Job_Type } from "../../utils/JobData";
+import { API_BASE } from "../../utils/apiBase";
 
 import { CiFilter, CiSearch } from "react-icons/ci";
 import { useJobContext } from "../../context/JobContext";
@@ -14,7 +15,7 @@ const SearchAndFilter = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    const baseUrl = `${import.meta.env.VITE_API_URL}/jobs?page=1&limit=5`;
+    const baseUrl = `${API_BASE}/jobs?page=1&limit=5`;
     let url = baseUrl;
     const queryParams = {};
 

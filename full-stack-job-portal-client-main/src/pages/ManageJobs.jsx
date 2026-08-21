@@ -2,6 +2,7 @@ import React from "react";
 import { CiSquarePlus } from "react-icons/ci";
 import styled from "styled-components";
 import LoadingComTwo from "../components/shared/LoadingComTwo";
+import { API_BASE } from "../utils/apiBase";
 
 import { FaRegEdit } from "react-icons/fa";
 import { MdDelete, MdVisibility } from "react-icons/md";
@@ -21,7 +22,7 @@ const ManageJobs = () => {
     refetch,
   } = useQuery({
     queryKey: ["my-jobs"],
-    queryFn: () => getAllHandler(`${import.meta.env.VITE_API_URL}/jobs/my-jobs`),
+    queryFn: () => getAllHandler(`${API_BASE}/jobs/my-jobs`),
   });
 
   const deleteModal = (id) => {
@@ -43,7 +44,7 @@ const ManageJobs = () => {
   const deleteJobHandler = async (id) => {
     try {
       const response = await axios.delete(
-        `${import.meta.env.VITE_API_URL}/jobs/${id}`,
+        `${API_BASE}/jobs/${id}`,
         { withCredentials: true }
       );
 

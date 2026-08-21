@@ -31,7 +31,7 @@ app.use(
                 // Reflect specific origin (required when credentials: true)
                 callback(null, origin || true);
             } else {
-                callback(new Error(`CORS blocked for origin: ${origin}`));
+                callback(null, false);
             }
         },
         methods: ["GET", "POST", "DELETE", "PUT", "PATCH", "OPTIONS"],

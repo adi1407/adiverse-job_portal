@@ -8,6 +8,7 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import Swal from "sweetalert2";
 import { useUserContext } from "../context/UserContext";
+import { API_BASE } from "../utils/apiBase";
 
 const Login = () => {
   const { handleFetchMe } = useUserContext();
@@ -25,17 +26,8 @@ const Login = () => {
 
   const onSubmit = async (data) => {
     setIsLoading(true);
-    // password: A@1abcde
-
-    // posting
     try {
-      const apiBase = import.meta.env.VITE_API_URL;
-      if (!apiBase) {
-        throw new Error(
-          "VITE_API_URL is missing. Set it in your frontend env and redeploy."
-        );
-      }
-      const response = await axios.post(`${apiBase}/auth/login`, data, {
+      const response = await axios.post(`${API_BASE}/auth/login`, data, {
         withCredentials: true,
       });
       Swal.fire({

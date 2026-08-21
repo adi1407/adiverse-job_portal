@@ -1,4 +1,5 @@
 import React from "react";
+import { API_BASE } from "../../utils/apiBase";
 
 import ReactPaginate from "react-paginate";
 import styled from "styled-components";
@@ -14,7 +15,7 @@ const PaginationCom = () => {
     // );
     // setItemOffset(newOffset);
     handleJobFetch(
-      `${import.meta.env.VITE_API_URL}/jobs?page=${e.selected + 1}&limit=5`
+      `${API_BASE}/jobs?page=${e.selected + 1}&limit=5`
     );
   };
 

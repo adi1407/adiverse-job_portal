@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { API_BASE } from "../utils/apiBase";
 
 import { getAllHandler } from "../utils/FetchHandlers";
 
@@ -29,7 +30,7 @@ const Stats = () => {
   const [isShowBarChart, setIsShowBarChart] = useState(false);
   const { isPending, isError, data, error } = useQuery({
     queryKey: ["stats"],
-    queryFn: () => getAllHandler(`${import.meta.env.VITE_API_URL}/admin/stats`),
+    queryFn: () => getAllHandler(`${API_BASE}/admin/stats`),
   });
 
   // Pi Chart Codes
