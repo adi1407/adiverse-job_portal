@@ -45,7 +45,7 @@ const Footer = () => {
                       </defs>
                     </svg>
                   </span>
-                  <span>+91 9205279782</span>
+                  <span>+91 98765 43210</span>
                 </p>
               </div>
             </div>
@@ -129,7 +129,7 @@ const Footer = () => {
                   </a>
                 </div>
                 <p className="text-base text-body-color dark:text-dark-6">
-                  &copy; 2025 Aditya Verse Job Portal . All rights reserved.
+                  &copy; 2026 AdiVerse Job Portal. All rights reserved.
                 </p>
               </div>
             </div>

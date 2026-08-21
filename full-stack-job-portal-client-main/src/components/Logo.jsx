@@ -22,9 +22,7 @@ const Logo = ({ variant = "horizontal", to = "/", className = "" }) => {
             data-variant={variant}
         >
             <Link to={to} aria-label="AdiVerse home">
-                <span className="logo-plate">
-                    <img src={src} alt={alt} />
-                </span>
+                <img src={src} alt={alt} />
             </Link>
         </Wrapper>
     );
@@ -41,66 +39,31 @@ const Wrapper = styled.div`
         text-decoration: none;
     }
 
-    .logo-plate {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #050505;
-        border-radius: 12px;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
-        overflow: hidden;
-    }
-
     img {
         display: block;
-        width: 100%;
+        width: auto;
         height: auto;
         object-fit: contain;
+        background: transparent;
     }
 
-    &.horizontal {
-        .logo-plate {
-            padding: 0.35rem 0.55rem;
-            max-width: 176px;
-        }
-
-        img {
-            max-height: 36px;
-            width: auto;
-        }
+    &.horizontal img {
+        max-height: 40px;
+        max-width: 180px;
 
         @media screen and (max-width: 600px) {
-            .logo-plate {
-                max-width: 140px;
-                padding: 0.28rem 0.45rem;
-            }
-
-            img {
-                max-height: 30px;
-            }
+            max-height: 32px;
+            max-width: 140px;
         }
     }
 
-    &.stacked {
-        .logo-plate {
-            padding: 0.65rem 0.85rem 0.75rem;
-            max-width: 160px;
-        }
-
-        img {
-            max-height: 132px;
-            width: auto;
-        }
+    &.stacked img {
+        max-height: 140px;
+        max-width: 160px;
 
         @media screen and (max-width: 600px) {
-            .logo-plate {
-                max-width: 128px;
-                padding: 0.5rem 0.65rem 0.55rem;
-            }
-
-            img {
-                max-height: 108px;
-            }
+            max-height: 112px;
+            max-width: 128px;
         }
     }
 `;

@@ -63,6 +63,18 @@ const Login = () => {
           <Logo variant="stacked" />
         </div>
         <h1>Login</h1>
+        <div className="demo-box">
+          <p className="demo-title">Demo credentials</p>
+          <p>
+            <strong>Admin:</strong> admin@gmail.com / Admin@123456
+          </p>
+          <p>
+            <strong>Recruiter:</strong> recruiter1@gmail.com / Recruiter1#123456
+          </p>
+          <p>
+            <strong>User:</strong> user1@gmail.com / User1#123456
+          </p>
+        </div>
         <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
           <div className="row">
             <label htmlFor="email">Email</label>
@@ -146,6 +158,27 @@ const Wrapper = styled.div`
     font-size: calc(1rem + 0.5vw);
     font-weight: 600;
     color: var(--color-primary);
+  }
+  .demo-box {
+    margin-top: 14px;
+    padding: 12px 12px;
+    border-radius: 8px;
+    background: #f0f5ff;
+    border: 1px solid #d6e4ff;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .demo-box .demo-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 10px;
+  }
+  .demo-box p {
+    margin: 2px 0;
   }
   form {
     margin-top: calc(1rem + 0.9vw);
