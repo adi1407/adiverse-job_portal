@@ -7,18 +7,34 @@ app.use(cookieParser(process.env.COOKIE_SECRET));
 
 const allowedOrigins = [
     "https://mern-job-portal-seven.vercel.app",
+    "https://adiverse-job-portal.onrender.com",
     "http://localhost:5173",
     "http://localhost:5174",
     "http://localhost:5175",
     process.env.FRONTEND_URL,
 ].filter(Boolean);
 
+const isAllowedOrigin = (origin) => {
+    if (!origin) return true;
+    if (allowedOrigins.includes(origin)) return true;
+    // Allow any Vercel preview/production hostname for this project
+    if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return true;
+    return false;
+};
+
 // Middlewares
 app.use(express.json());
 app.use(
     cors({
-        origin: allowedOrigins,
-        methods: ["GET", "POST", "DELETE", "PUT", "PATCH"],
+        origin(origin, callback) {
+            if (isAllowedOrigin(origin)) {
+                // Reflect specific origin (required when credentials: true)
+                callback(null, origin || true);
+            } else {
+                callback(new Error(`CORS blocked for origin: ${origin}`));
+            }
+        },
+        methods: ["GET", "POST", "DELETE", "PUT", "PATCH", "OPTIONS"],
         credentials: true,
     })
 );

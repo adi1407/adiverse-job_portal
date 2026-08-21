@@ -29,28 +29,34 @@ const Login = () => {
 
     // posting
     try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/auth/login`,
-        data,
-        {
-          withCredentials: true,
-        }
-      );
+      const apiBase = import.meta.env.VITE_API_URL;
+      if (!apiBase) {
+        throw new Error(
+          "VITE_API_URL is missing. Set it in your frontend env and redeploy."
+        );
+      }
+      const response = await axios.post(`${apiBase}/auth/login`, data, {
+        withCredentials: true,
+      });
       Swal.fire({
         icon: "success",
         title: "Hurray...",
         text: response?.data?.message,
       });
-      handleFetchMe();
+      await handleFetchMe();
 
       reset();
-      navigate("/");
-      // navigate("/dashboard");
+      navigate("/dashboard");
     } catch (error) {
+      const msg =
+        (typeof error?.response?.data === "string" && error.response.data) ||
+        error?.response?.data?.message ||
+        error?.message ||
+        "Login failed";
       Swal.fire({
         icon: "error",
         title: "Oops...",
-        text: error?.response?.data,
+        text: msg,
       });
     }
     setIsLoading(false);

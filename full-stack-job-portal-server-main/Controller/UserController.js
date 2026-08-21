@@ -5,13 +5,15 @@ const bcrypt = require("bcrypt");
 const JWTGenerator = require("../Utils/JWTGenerator");
 
 const authCookieOptions = (expires) => {
-    const isProd = process.env.NODE_ENV === "production";
+    // Cross-site frontends (Render/Vercel) need Secure + SameSite=None
+    const crossSite =
+        process.env.NODE_ENV === "production" || Boolean(process.env.FRONTEND_URL);
     return {
         expires,
         httpOnly: true,
         signed: true,
-        secure: isProd,
-        sameSite: isProd ? "none" : "lax",
+        secure: crossSite,
+        sameSite: crossSite ? "none" : "lax",
         path: "/",
     };
 };
