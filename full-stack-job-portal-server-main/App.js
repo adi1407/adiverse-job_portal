@@ -17,8 +17,9 @@ const allowedOrigins = [
 const isAllowedOrigin = (origin) => {
     if (!origin) return true;
     if (allowedOrigins.includes(origin)) return true;
-    // Allow any Vercel preview/production hostname for this project
+    // Allow Vercel production + preview URLs (including team suffixes)
     if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return true;
+    if (/^https:\/\/[a-z0-9-]+\.onrender\.com$/i.test(origin)) return true;
     return false;
 };
 
@@ -55,6 +56,12 @@ const ApplicationRouter = require("./Router/ApplicationRouter");
 app.use("/api/v1/jobs", authenticateUser, JobRouter);
 app.use("/api/v1/users", authenticateUser, UserRouter);
 app.use("/api/v1/auth", AuthRouter);
+// Back-compat for older clients / misconfigured casing
+app.use("/api/v1/Auth", AuthRouter);
+app.use("/api/v1/Jobs", authenticateUser, JobRouter);
+app.use("/api/v1/Users", authenticateUser, UserRouter);
+app.use("/api/v1/Admin", authenticateUser, AdminRouter);
+app.use("/api/v1/Application", authenticateUser, ApplicationRouter);
 app.use("/api/v1/admin", authenticateUser, AdminRouter);
 app.use("/api/v1/application", authenticateUser, ApplicationRouter);
 

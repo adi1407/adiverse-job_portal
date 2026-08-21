@@ -19,6 +19,17 @@ import {
     MyJobs,
     EditProfile,
     ManageUsers,
+    About,
+    Contact,
+    SuccessStories,
+    Privacy,
+    UploadResume,
+    JobAlerts,
+    CareerAdvice,
+    Services,
+    OurTeam,
+    DownloadApp,
+    Support,
 } from "../pages";
 
 import { JobContext } from "../context/JobContext";
@@ -65,6 +76,17 @@ const router = createBrowserRouter([
                 path: "login",
                 element: <Login></Login>,
             },
+            { path: "about", element: <About /> },
+            { path: "contact", element: <Contact /> },
+            { path: "success-stories", element: <SuccessStories /> },
+            { path: "privacy", element: <Privacy /> },
+            { path: "upload-resume", element: <UploadResume /> },
+            { path: "job-alerts", element: <JobAlerts /> },
+            { path: "career-advice", element: <CareerAdvice /> },
+            { path: "services", element: <Services /> },
+            { path: "team", element: <OurTeam /> },
+            { path: "download-app", element: <DownloadApp /> },
+            { path: "support", element: <Support /> },
             {
                 path: "dashboard",
                 element: (

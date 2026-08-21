@@ -27,28 +27,34 @@ const Login = () => {
   const onSubmit = async (data) => {
     setIsLoading(true);
     try {
-      const response = await axios.post(`${API_BASE}/auth/login`, data, {
+      const loginUrl = `${API_BASE}/auth/login`;
+      const response = await axios.post(loginUrl, data, {
         withCredentials: true,
       });
-      Swal.fire({
+      await handleFetchMe();
+      reset();
+      await Swal.fire({
         icon: "success",
         title: "Hurray...",
-        text: response?.data?.message,
+        text: response?.data?.message || "Login Successfully",
       });
-      await handleFetchMe();
-
-      reset();
-      navigate("/dashboard");
+      navigate(from && from !== "/login" ? from : "/dashboard", {
+        replace: true,
+      });
     } catch (error) {
+      const raw = error?.response?.data;
       const msg =
-        (typeof error?.response?.data === "string" && error.response.data) ||
-        error?.response?.data?.message ||
+        (typeof raw === "string" && raw) ||
+        raw?.message ||
         error?.message ||
         "Login failed";
       Swal.fire({
         icon: "error",
         title: "Oops...",
-        text: msg,
+        text:
+          msg === "Not Found"
+            ? `API route not found. Check VITE_API_URL ends with /api/v1 (using ${API_BASE}).`
+            : msg,
       });
     }
     setIsLoading(false);

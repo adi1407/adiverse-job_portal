@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
 
 const Footer = () => {
@@ -51,22 +52,22 @@ const Footer = () => {
             </div>
 
             <LinkGroup header="Resources">
-              <NavLink link="/#" label="Find Jobs" />
-              <NavLink link="/#" label="Upload resume" />
-              <NavLink link="/#" label="Job Alerts" />
-              <NavLink link="/#" label="Career Advice" />
+              <NavLink link="/all-jobs" label="Find Jobs" />
+              <NavLink link="/upload-resume" label="Upload resume" />
+              <NavLink link="/job-alerts" label="Job Alerts" />
+              <NavLink link="/career-advice" label="Career Advice" />
             </LinkGroup>
             <LinkGroup header="Company">
-              <NavLink link="/#" label="About Us" />
-              <NavLink link="/#" label="Contact & Support" />
-              <NavLink link="/#" label="Success History" />
-              <NavLink link="/#" label="Privacy Policy" />
+              <NavLink link="/about" label="About Us" />
+              <NavLink link="/contact" label="Contact & Support" />
+              <NavLink link="/success-stories" label="Success History" />
+              <NavLink link="/privacy" label="Privacy Policy" />
             </LinkGroup>
             <LinkGroup header="Quick Links">
-              <NavLink link="/#" label=" Support" />
-              <NavLink link="/#" label="Our Services" />
-              <NavLink link="/#" label="Know Our Team" />
-              <NavLink link="/#" label="Download App" />
+              <NavLink link="/support" label="Support" />
+              <NavLink link="/services" label="Our Services" />
+              <NavLink link="/team" label="Know Our Team" />
+              <NavLink link="/download-app" label="Download App" />
             </LinkGroup>
 
             <div className="w-full px-4 sm:w-1/2 lg:w-3/12">
@@ -216,12 +217,12 @@ const LinkGroup = ({ children, header }) => {
 const NavLink = ({ link, label }) => {
   return (
     <li>
-      <a
-        href={link}
+      <Link
+        to={link}
         className="inline-block text-base leading-loose text-body-color hover:text-primary dark:text-dark-6"
       >
         {label}
-      </a>
+      </Link>
     </li>
   );
 };
