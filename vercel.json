@@ -1,0 +1,12 @@
+{
+  "buildCommand": "cd full-stack-job-portal-client-main && npm install && npm run build",
+  "outputDirectory": "full-stack-job-portal-client-main/dist",
+  "installCommand": "cd full-stack-job-portal-client-main && npm install",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
